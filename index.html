@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Steve Antonelli — Audio Engineer / AI Audio Data</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #12181d;
+    --bg-raised: #171e24;
+    --hairline: #2a333b;
+    --paper: #e6e2d6;
+    --muted: #8b929a;
+    --amber: #e8a33d;
+    --cyan: #5fd4d0;
+    --danger: #c96a4f;
+    --font-display: 'Barlow Condensed', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--paper);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection { background: var(--amber); color: var(--bg); }
+
+  a { color: var(--cyan); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .rail {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ---------- NAV ---------- */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(18, 24, 29, 0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--hairline);
+  }
+  nav .rail {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 56px;
+  }
+  .nav-mark {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--amber);
+  }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .nav-links a:hover { color: var(--paper); text-decoration: none; }
+
+  /* ---------- HERO ---------- */
+  header.hero {
+    padding: 96px 0 64px;
+    border-bottom: 1px solid var(--hairline);
+    position: relative;
+    overflow: hidden;
+  }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--amber);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--amber);
+    box-shadow: 0 0 8px var(--amber);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+  h1.name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(48px, 8vw, 84px);
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: var(--paper);
+  }
+  h1.name span { color: var(--muted); font-weight: 500; }
+  .role-line {
+    font-family: var(--font-display);
+    font-size: clamp(20px, 3vw, 28px);
+    color: var(--cyan);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    margin-top: 6px;
+  }
+  .hero-desc {
+    max-width: 560px;
+    margin-top: 26px;
+    color: var(--muted);
+    font-size: 16px;
+  }
+  .hero-desc strong { color: var(--paper); font-weight: 600; }
+
+  /* meter strip */
+  .meter {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 48px;
+    margin-top: 44px;
+  }
+  .meter span {
+    flex: 1;
+    background: linear-gradient(to top, var(--amber), var(--cyan));
+    opacity: 0.55;
+    border-radius: 1px;
+    animation: bounce 1.8s ease-in-out infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: scaleY(0.25); }
+    50% { transform: scaleY(1); }
+  }
+  .meter-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    margin-top: 8px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section {
+    padding: 56px 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 32px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 28px;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    color: var(--paper);
+  }
+  .section-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  /* ---------- SIGNAL PATH (AI audio work) ---------- */
+  .chain {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .chain-item {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 24px;
+    padding: 22px 0;
+    border-top: 1px solid var(--hairline);
+  }
+  .chain-item:first-child { border-top: none; }
+  .chain-stage {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--cyan);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding-top: 3px;
+  }
+  .chain-body h3 {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 17px;
+    color: var(--paper);
+    margin-bottom: 6px;
+  }
+  .chain-body p {
+    color: var(--muted);
+    font-size: 14.5px;
+  }
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .chip {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--amber);
+    border: 1px solid rgba(232, 163, 61, 0.35);
+    padding: 4px 9px;
+    border-radius: 3px;
+  }
+
+  /* ---------- TOOLKIT ---------- */
+  .toolkit-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+  @media (max-width: 640px) { .toolkit-grid { grid-template-columns: 1fr; } }
+  .toolkit-cat {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--cyan);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: block;
+  }
+  .toolkit-list {
+    color: var(--muted);
+    font-size: 14.5px;
+    list-style: none;
+  }
+  .toolkit-list li {
+    padding: 6px 0;
+    border-top: 1px solid var(--hairline);
+  }
+  .toolkit-list li:first-child { border-top: none; }
+  .toolkit-list li strong { color: var(--paper); font-weight: 500; }
+
+  /* ---------- CREDITS ---------- */
+  .credit-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-bottom: 36px;
+  }
+  @media (max-width: 640px) { .credit-stats { grid-template-columns: repeat(2, 1fr); } }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--amber);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+  .credit-text { color: var(--muted); font-size: 15px; max-width: 620px; }
+  .credit-text strong { color: var(--paper); font-weight: 500; }
+
+  /* ---------- CONTACT ---------- */
+  footer {
+    padding: 64px 0 80px;
+  }
+  .contact-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 32px;
+  }
+  .contact-big {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 5vw, 52px);
+    text-transform: uppercase;
+    color: var(--paper);
+    line-height: 1.05;
+  }
+  .contact-big a { color: var(--cyan); }
+  .contact-meta {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 2;
+  }
+  .contact-meta a { color: var(--muted); }
+  .contact-meta a:hover { color: var(--amber); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .meter span, .eyebrow::before { animation: none; }
+  }
+
+  @media (max-width: 640px) {
+    .rail { padding: 0 20px; }
+    .chain-item { grid-template-columns: 1fr; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="rail">
+    <span class="nav-mark">S. ANTONELLI — CH.01</span>
+    <div class="nav-links">
+      <a href="#signal-path">AI Audio Work</a>
+      <a href="#toolkit">Toolkit</a>
+      <a href="#credits">Credits</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="rail">
+    <div class="eyebrow">Available for AI Audio / Data Roles</div>
+    <h1 class="name">Steve <span>Antonelli</span></h1>
+    <div class="role-line">Audio Engineer — AI Training Data</div>
+    <p class="hero-desc">
+      <strong>20 years</strong> running a professional recording, mixing, and mastering studio,
+      now applying that ear and toolkit to AI audio annotation, QA, and model evaluation work.
+      300+ ASCAP-registered works, 60+ TV placements, Grammy Producers &amp; Engineers Wing member.
+    </p>
+    <div class="meter" id="meter"></div>
+    <div class="meter-label rail" style="padding:0;">
+      <span>SIG IN</span><span>MONITOR</span><span>OUT</span>
+    </div>
+  </div>
+</header>
+
+<section id="signal-path">
+  <div class="rail">
+    <div class="section-head">
+      <h2 class="section-title">Signal Path</h2>
+      <span class="section-tag">AI AUDIO WORK</span>
+    </div>
+    <div class="chain">
+      <div class="chain-item">
+        <div class="chain-stage">Input</div>
+        <div class="chain-body">
+          <h3>Trained ear, applied to data quality</h3>
+          <p>Two decades of critical listening across dialogue, music, and post-production translate directly to spotting artifacts, labeling errors, and edge cases that generic QA misses.</p>
+        </div>
+      </div>
+      <div class="chain-item">
+        <div class="chain-stage">Process</div>
+        <div class="chain-body">
+          <h3>Annotation &amp; QA pipeline development</h3>
+          <p>Built annotation sample sets and a Python batch scanner for automated audio QA — flagging loudness, clipping, and spectral issues at scale ahead of human review.</p>
+          <div class="chip-row">
+            <span class="chip">pyloudnorm</span>
+            <span class="chip">librosa</span>
+            <span class="chip">ffmpeg</span>
+            <span class="chip">sox</span>
+          </div>
+        </div>
+      </div>
+      <div class="chain-item">
+        <div class="chain-stage">Monitor</div>
+        <div class="chain-body">
+          <h3>Restoration &amp; forensic toolkit</h3>
+          <p>Daily use of iZotope RX and CEDAR for de-noising and repair, FabFilter and Ozone for spectral analysis, Melodyne and VocAlign for pitch/timing verification — the same tools used to catch what a model shouldn't learn from.</p>
+        </div>
+      </div>
+      <div class="chain-item">
+        <div class="chain-stage">Output</div>
+        <div class="chain-body">
+          <h3>Applied to model evaluation</h3>
+          <p>Currently building toward automated audio QA pipelines and pursuing AI Tutor / Audio Engineer QA roles where studio judgment and code work together.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="toolkit">
+  <div class="rail">
+    <div class="section-head">
+      <h2 class="section-title">Toolkit</h2>
+      <span class="section-tag">SOFTWARE / HARDWARE</span>
+    </div>
+    <div class="toolkit-grid">
+      <div>
+        <span class="toolkit-cat">Restoration &amp; Analysis</span>
+        <ul class="toolkit-list">
+          <li><strong>iZotope RX</strong> — de-noise, repair, spectral edit</li>
+          <li><strong>CEDAR</strong> — forensic audio restoration</li>
+          <li><strong>FabFilter / Ozone</strong> — spectral &amp; loudness analysis</li>
+          <li><strong>Melodyne / VocAlign</strong> — pitch &amp; timing verification</li>
+        </ul>
+      </div>
+      <div>
+        <span class="toolkit-cat">Code &amp; Automation</span>
+        <ul class="toolkit-list">
+          <li><strong>Python</strong> — pyloudnorm, librosa</li>
+          <li><strong>ffmpeg / sox</strong> — batch processing pipelines</li>
+          <li><strong>Pro Tools 2026</strong> — primary DAW</li>
+          <li><strong>Reaper</strong> — secondary DAW, custom keymapping</li>
+          <li><strong>Ardour</strong> — open-source DAW</li>
+        </ul>
+      </div>
+      <div>
+        <span class="toolkit-cat">Studio Hardware</span>
+        <ul class="toolkit-list">
+          <li><strong>RME UFX</strong> — audio interface</li>
+          <li><strong>Focal Twin 6 BE</strong> — studio monitors</li>
+          <li><strong>Universal Audio / Heritage</strong> — preamps</li>
+          <li>Acoustically treated control room</li>
+        </ul>
+      </div>
+      <div>
+        <span class="toolkit-cat">Domains</span>
+        <ul class="toolkit-list">
+          <li>Music production, mixing, mastering</li>
+          <li>Dialogue editing &amp; post-production</li>
+          <li>Podcast production</li>
+          <li>Audio data QA &amp; annotation</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="credits">
+  <div class="rail">
+    <div class="section-head">
+      <h2 class="section-title">Credits</h2>
+      <span class="section-tag">STUDIO TRACK RECORD</span>
+    </div>
+    <div class="credit-stats">
+      <div>
+        <div class="stat-num">20</div>
+        <div class="stat-label">Years in studio</div>
+      </div>
+      <div>
+        <div class="stat-num">300+</div>
+        <div class="stat-label">ASCAP registrations</div>
+      </div>
+      <div>
+        <div class="stat-num">60+</div>
+        <div class="stat-label">TV placements</div>
+      </div>
+      <div>
+        <div class="stat-num">2</div>
+        <div class="stat-label">Board / advisory roles</div>
+      </div>
+    </div>
+    <p class="credit-text">
+      Owner of <strong>SongBuilder Studios</strong> and <strong>SongBuilder Media</strong>, Catonsville, MD.
+      Member, <strong>Grammy Producers &amp; Engineers Wing</strong> (DC Chapter). Board member,
+      <strong> Baltimore County Arts Guild</strong>. VP of Operations, <strong>Maximus Music Group</strong>.
+      Board of Advisors, <strong>Studio Unknown</strong>.
+    </p>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="rail">
+    <div class="contact-grid">
+      <div class="contact-big">Let's talk<br>audio &amp; AI.</div>
+      <div class="contact-meta">
+        SONGBUILDER STUDIOS<br>
+        709 FREDERICK RD, CATONSVILLE MD<br>
+        <a href="#">your@email.com</a> — update this<br>
+        <a href="#">LinkedIn</a> — update this
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const meter = document.getElementById('meter');
+  const bars = 48;
+  for (let i = 0; i < bars; i++) {
+    const bar = document.createElement('span');
+    bar.style.animationDelay = (Math.random() * 1.8).toFixed(2) + 's';
+    bar.style.opacity = (0.35 + Math.random() * 0.4).toFixed(2);
+    meter.appendChild(bar);
+  }
+</script>
+
+</body>
+</html>
